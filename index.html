@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercici 5 - JSONP Oficines</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .oficina-card { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-left: 5px solid #007bff; background: #f9f9f9; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+    <h2>Llista d'Oficines (Dades carregades via JSONP)</h2>
+    <div id="contenidor-oficines"></div>
+
+    <script>
+        // Aquesta funció rep les dades de dades.js
+        function mevaFuncio(dades) {
+            const div = document.getElementById("contenidor-oficines");
+            let contingut = "";
+            
+            dades.forEach(oficina => {
+                contingut += `
+                    <div class="oficina-card">
+                        <b>Codi d'Oficina:</b> ${oficina.officeCode}<br>
+                        <b>Ciutat:</b> ${oficina.city}<br>
+                        <b>Telèfon:</b> ${oficina.phone}<br>
+                        <b>Adreça:</b> ${oficina.addressLine1}
+                    </div>`;
+            });
+            
+            div.innerHTML = contingut;
+        }
+    </script>
+    <script src="dades.js"></script>
+</body>
+</html>
